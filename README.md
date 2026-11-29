@@ -55,9 +55,9 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | itzg/restify | `1.7.22 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 207.6 MB, arm64: 541.1 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:86bb0081b1328cb70c398d25bc389e4ac4142d60aa180f77682e5345840cf491` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:86bb0081b1328cb70c398d25bc389e4ac4142d60aa180f77682e5345840cf491` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:f34a42ae95b310b381b7cf88f880036f8780e6226db686ccffded8efa40cbbd7` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:f34a42ae95b310b381b7cf88f880036f8780e6226db686ccffded8efa40cbbd7` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
