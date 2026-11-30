@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/minecraft-server-docker?logo=github)](https://github.com/dgcosenza/minecraft-server-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/minecraft-server?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/minecraft-server)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/minecraft-server/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/minecraft-server)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/minecraft-server-docker/pkgs/container/minecraft-server)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/minecraft-server-docker/pkgs/container/minecraft-server)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/minecraft-server-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-Apache--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/itzg/docker-minecraft-server/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/minecraft-server-docker?logo=github)](https://github.com/dgcosenza/minecraft-server-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 
 - **Docker Hub:** [`dgcosenza/minecraft-server`](https://hub.docker.com/r/dgcosenza/minecraft-server)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/minecraft-server`](https://github.com/dgcosenza/minecraft-server-docker/pkgs/container/minecraft-server) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/minecraft-server`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/minecraft-server-docker`](https://github.com/dgcosenza/minecraft-server-docker)
 - **Upstream Orchestration Scripts:** [`itzg/docker-minecraft-server`](https://github.com/itzg/docker-minecraft-server) (`Apache-2.0`)
 
@@ -58,6 +59,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/minecraft-server@sha256:321dd67f69edc1510c94ccce7f2333d630fd118d9964683f33db8e0359c2c22b` |
 | GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:321dd67f69edc1510c94ccce7f2333d630fd118d9964683f33db8e0359c2c22b` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:321dd67f69edc1510c94ccce7f2333d630fd118d9964683f33db8e0359c2c22b` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
