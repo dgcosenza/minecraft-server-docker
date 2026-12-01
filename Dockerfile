@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
 ARG DEBIAN_BASE=debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-ARG GOLANG_IMAGE=golang:1.27-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee
-ARG JDK_BUILDER_IMAGE=eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+ARG GOLANG_IMAGE=golang:1.27-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28
+ARG JDK_BUILDER_IMAGE=eclipse-temurin:21-jdk@sha256:928e6025be4491872ec701d072bf7a0699a91555b7a346b02b54f3729d832bea
 
 # ---- Stage 1: compile itzg Go helper tools from official tags with patched Go & x/* ----
 FROM ${GOLANG_IMAGE} AS go-builder

@@ -33,7 +33,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 
 - **Docker Hub:** [`dgcosenza/minecraft-server`](https://hub.docker.com/r/dgcosenza/minecraft-server)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/minecraft-server`](https://github.com/dgcosenza/minecraft-server-docker/pkgs/container/minecraft-server) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/minecraft-server`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/minecraft-server`](https://gitlab.com/dgcosenza/containers/container_registry/13089871) (identical signed digest)
 - **Source Repository:** [`dgcosenza/minecraft-server-docker`](https://github.com/dgcosenza/minecraft-server-docker)
 - **Upstream Orchestration Scripts:** [`itzg/docker-minecraft-server`](https://github.com/itzg/docker-minecraft-server) (`Apache-2.0`)
 
@@ -75,7 +75,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/minecraft-server`) and **GHCR** (`ghcr.io/dgcosenza/minecraft-server`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/minecraft-server-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/minecraft-server`), **GHCR** (`ghcr.io/dgcosenza/minecraft-server`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/minecraft-server`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/minecraft-server-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -90,6 +90,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/min
 image: dgcosenza/minecraft-server:latest@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/minecraft-server:latest@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/minecraft-server:latest@sha256:<digest>
 ```
 
 ---
@@ -223,7 +225,7 @@ Built into the image (`--start-period=2m --interval=30s --timeout=10s --retries=
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -238,6 +240,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/minecraft-server-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/minecraft-server:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/minecraft-server-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/minecraft-server:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -285,7 +293,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/minecraft-server:
 2. **Multi-arch no-cache rebuild:** Rebuilds natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule, upgrading Debian 13 packages and recompiling Go and Java helpers from source.
 3. **Vulnerability fix & hard gate:** Generates per-arch **Syft** SPDX + CycloneDX SBOMs, diffs against `versions.json`, uploads **Trivy** SARIF, and blocks publication on any fixable finding of any severity in **Trivy** or **Grype** (scanning the SPDX SBOM), alongside the **Dive** efficiency gate.
 4. **Native smoke tests:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/minecraft-server-docker/blob/main/tests/smoke.sh) natively on both architectures, asserting zero baked Mojang JARs, non-root `1000:1000` execution, EULA refusal check, read-only + `cap_drop ALL` live startup, `mc-health`, `rcon-cli`, negative healthcheck failure, and clean `SIGTERM` world save.
-5. **Dual-registry publish & signing:** Assembles the multi-arch OCI manifest index on **GHCR** and mirrors the identical digest to **Docker Hub** with tags `latest`, `<upstream-version>`, `<upstream-version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
+5. **Multi-registry publish & signing:** Assembles the multi-arch OCI manifest index on **GHCR** and mirrors the identical digest to **Docker Hub** and **GitLab Container Registry** with tags `latest`, `<upstream-version>`, `<upstream-version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
 6. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`, validated by `public-check.sh`), then syncs the Docker Hub overview and short description.
 7. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and auto-closes it on the next green run.
 
