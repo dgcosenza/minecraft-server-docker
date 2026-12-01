@@ -49,17 +49,17 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Java Runtime | `Eclipse Temurin jdk-25.0.5.1+2 (JRE)` |
 | itzg/docker-minecraft-server | `2026.11.1` |
-| itzg/mc-image-helper | `1.80.0 (source-built, patched deps)` |
+| itzg/mc-image-helper | `1.81.1 (source-built, patched deps)` |
 | itzg/mc-monitor | `1.21.1 (source-built)` |
 | itzg/mc-server-runner | `1.18.0 (source-built)` |
 | itzg/rcon-cli | `1.10.0 (source-built)` |
 | itzg/restify | `1.7.22 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 207.6 MB, arm64: 541.1 MB` |
-| Last verified build (UTC) | `2026-11-30` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:321dd67f69edc1510c94ccce7f2333d630fd118d9964683f33db8e0359c2c22b` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:321dd67f69edc1510c94ccce7f2333d630fd118d9964683f33db8e0359c2c22b` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:321dd67f69edc1510c94ccce7f2333d630fd118d9964683f33db8e0359c2c22b` |
+| Last verified build (UTC) | `2026-12-01` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
@@ -67,7 +67,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 - **itzg/docker-minecraft-server:** `2026.11.1` -> `2026.11.1` (commit `0699bd8497cb`)
 - **Upstream version changed:** `no`
 - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
-- **Source-built helpers:** `mc-image-helper 1.80.0`, `mc-monitor 1.21.1`, `mc-server-runner 1.18.0`, `rcon-cli 1.10.0`, `restify 1.7.22`
+- **Source-built helpers:** `mc-image-helper 1.81.1`, `mc-monitor 1.21.1`, `mc-server-runner 1.18.0`, `rcon-cli 1.10.0`, `restify 1.7.22`
 - **Java security overrides:** `micrometer-core 1.16.9`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.9`, `logback 1.5.38`, `classgraph 4.8.200`, `kotli...
 <!-- versions:end -->
 
