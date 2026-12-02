@@ -30,9 +30,9 @@
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
   "build_date": "2026-12-01",
-  "built_at_utc": "2026-12-01T20:56:58Z",
-  "image_digest": "dgcosenza/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c",
-  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c",
+  "built_at_utc": "2026-12-01T23:58:36Z",
+  "image_digest": "dgcosenza/minecraft-server@sha256:fb72d21d39f50cb42bfe44c312eab44fdff42ba457c445a9e92c5e8a2bc21f03",
+  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:fb72d21d39f50cb42bfe44c312eab44fdff42ba457c445a9e92c5e8a2bc21f03",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",

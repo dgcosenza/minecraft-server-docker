@@ -57,9 +57,9 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 207.6 MB, arm64: 541.1 MB` |
 | Last verified build (UTC) | `2026-12-01` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:395675f308771aa02922c42d28ff6a7941b221386635015a6b3e526e204c658c` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:fb72d21d39f50cb42bfe44c312eab44fdff42ba457c445a9e92c5e8a2bc21f03` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:fb72d21d39f50cb42bfe44c312eab44fdff42ba457c445a9e92c5e8a2bc21f03` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:fb72d21d39f50cb42bfe44c312eab44fdff42ba457c445a9e92c5e8a2bc21f03` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
