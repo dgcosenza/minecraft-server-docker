@@ -130,7 +130,7 @@ RUN set -eux; \
     rm -rf /tmp/upstream
 
 # ---- Stage 4: hardened Debian 13 (trixie) + Eclipse Temurin 25 JRE runtime ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG UPSTREAM_VERSION=2026.11.1
 ARG UPSTREAM_COMMIT=0699bd8497cb1e3c8e257fecd4320671194c6903
@@ -139,22 +139,6 @@ ARG MC_HELPER_VERSION=1.78.3
 ARG IMAGE_CREATED=""
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/minecraft-server-docker"
-
-LABEL org.opencontainers.image.title="Minecraft Server (Debian 13 / Temurin JRE 25)" \
-      org.opencontainers.image.description="Hardened, multi-arch Debian 13 (trixie) Minecraft Java Edition server image with Eclipse Temurin 25 JRE and source-built itzg helpers (no Mojang binaries bundled)." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/minecraft-server" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${UPSTREAM_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${IMAGE_CREATED}" \
-      org.opencontainers.image.licenses="MIT AND Apache-2.0" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.minecraft-server.upstream_version="${UPSTREAM_VERSION}" \
-      io.github.dgcosenza.minecraft-server.upstream_commit="${UPSTREAM_COMMIT}" \
-      io.github.dgcosenza.minecraft-server.java_version="${TEMURIN_JRE_VERSION}" \
-      io.github.dgcosenza.minecraft-server.mc_helper_version="${MC_HELPER_VERSION}"
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -206,6 +190,20 @@ RUN set -eux; \
     printf 'buildtime=%s\nversion=%s\nrevision=%s\n' \
       "${IMAGE_CREATED:-local}" "${UPSTREAM_VERSION}" "${IMAGE_REVISION:-local}" > /etc/image.properties
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG UPSTREAM_VERSION=2026.11.1
+ARG UPSTREAM_COMMIT=0699bd8497cb1e3c8e257fecd4320671194c6903
+ARG TEMURIN_JRE_VERSION=jdk-25.0.5.1+2
+ARG MC_HELPER_VERSION=1.78.3
+ARG IMAGE_CREATED=""
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/minecraft-server-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
 ENV JAVA_HOME=/opt/java/openjdk \
     JAVA_VERSION="${TEMURIN_JRE_VERSION}" \
     PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
@@ -228,3 +226,19 @@ USER 1000:1000
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/image/scripts/start"]
 HEALTHCHECK --start-period=2m --retries=3 --interval=30s --timeout=10s CMD ["mc-health"]
+
+LABEL org.opencontainers.image.title="Minecraft Server (Debian 13 / Temurin JRE 25)" \
+      org.opencontainers.image.description="Hardened, multi-arch Debian 13 (trixie) Minecraft Java Edition server image with Eclipse Temurin 25 JRE and source-built itzg helpers (no Mojang binaries bundled)." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/minecraft-server" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${UPSTREAM_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${IMAGE_CREATED}" \
+      org.opencontainers.image.licenses="MIT AND Apache-2.0" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.minecraft-server.upstream_version="${UPSTREAM_VERSION}" \
+      io.github.dgcosenza.minecraft-server.upstream_commit="${UPSTREAM_COMMIT}" \
+      io.github.dgcosenza.minecraft-server.java_version="${TEMURIN_JRE_VERSION}" \
+      io.github.dgcosenza.minecraft-server.mc_helper_version="${MC_HELPER_VERSION}"
