@@ -11,8 +11,8 @@
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "207.6",
-    "arm64": "541.1"
+    "amd64": "207.1",
+    "arm64": "536.1"
   },
   "signed": true,
   "slsa_provenance": true,
@@ -29,15 +29,14 @@
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-03",
-  "built_at_utc": "2026-12-03T05:11:13Z",
-  "image_digest": "dgcosenza/minecraft-server@sha256:ce1eadb24650aa4224d7e6b189d59a8c4cc655b06a64f6d3d0a457d911c2066a",
-  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:ce1eadb24650aa4224d7e6b189d59a8c4cc655b06a64f6d3d0a457d911c2066a",
+  "build_date": "2026-12-04",
+  "built_at_utc": "2026-12-04T14:29:19Z",
+  "image_digest": "dgcosenza/minecraft-server@sha256:430082cb674270d616893f958405284cc220ba9044dafba987134c0af214e8b5",
+  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:430082cb674270d616893f958405284cc220ba9044dafba987134c0af214e8b5",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
     "CVE-2026-105437",
-    "CVE-2026-107494",
     "CVE-2026-111760",
     "CVE-2026-113351",
     "CVE-2026-114466",
@@ -48,7 +47,6 @@
     "CVE-2026-119374",
     "CVE-2026-119379",
     "CVE-2026-12064",
-    "CVE-2026-124709",
     "CVE-2026-137992",
     "CVE-2026-16742",
     "CVE-2026-54369",

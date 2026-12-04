@@ -55,20 +55,20 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | itzg/rcon-cli | `1.10.0 (source-built)` |
 | itzg/restify | `1.7.22 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Uncompressed size (per arch) | `amd64: 207.6 MB, arm64: 541.1 MB` |
-| Last verified build (UTC) | `2026-12-03` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:ce1eadb24650aa4224d7e6b189d59a8c4cc655b06a64f6d3d0a457d911c2066a` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:ce1eadb24650aa4224d7e6b189d59a8c4cc655b06a64f6d3d0a457d911c2066a` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:ce1eadb24650aa4224d7e6b189d59a8c4cc655b06a64f6d3d0a457d911c2066a` |
+| Uncompressed size (per arch) | `amd64: 207.1 MB, arm64: 536.1 MB` |
+| Last verified build (UTC) | `2026-12-04` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:430082cb674270d616893f958405284cc220ba9044dafba987134c0af214e8b5` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:430082cb674270d616893f958405284cc220ba9044dafba987134c0af214e8b5` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:430082cb674270d616893f958405284cc220ba9044dafba987134c0af214e8b5` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (23 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (21 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **itzg/docker-minecraft-server:** `2026.11.1` -> `2026.11.1` (commit `0699bd8497cb`)
 - **Upstream version changed:** `no`
 - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
 - **Source-built helpers:** `mc-image-helper 1.81.1`, `mc-monitor 1.21.1`, `mc-server-runner 1.18.0`, `rcon-cli 1.10.0`, `restify 1.7.22`
-- **Java security overrides:** `micrometer-core 1.16.9`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.9`, `logback 1.5.38`, `classgraph 4.8.200`, `kotli...
+- **Java security overrides:** `micrometer-core 1.16.9`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.9`, `logback 1.5.38`, `classgraph 4.8.201`, `kotli...
 <!-- versions:end -->
 
 ---
