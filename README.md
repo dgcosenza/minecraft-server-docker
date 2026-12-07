@@ -48,7 +48,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | --- | --- |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Java Runtime | `Eclipse Temurin jdk-25.0.5.1+2 (JRE)` |
-| itzg/docker-minecraft-server | `2026.11.1` |
+| itzg/docker-minecraft-server | `2026.12.0` |
 | itzg/mc-image-helper | `1.81.1 (source-built, patched deps)` |
 | itzg/mc-monitor | `1.21.1 (source-built)` |
 | itzg/mc-server-runner | `1.18.0 (source-built)` |
@@ -56,16 +56,16 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | itzg/restify | `1.7.22 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 207.1 MB, arm64: 536.2 MB` |
-| Last verified build (UTC) | `2026-12-06` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:2a74c814d644e8d71c83c69aa3a79808c4aa7c430d8c53ae11f9ef2066d90323` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:2a74c814d644e8d71c83c69aa3a79808c4aa7c430d8c53ae11f9ef2066d90323` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:2a74c814d644e8d71c83c69aa3a79808c4aa7c430d8c53ae11f9ef2066d90323` |
+| Last verified build (UTC) | `2026-12-07` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:3a94a9d1980e10ac9087455da442576407e210f849c257c4a1c17e7d733623f1` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:3a94a9d1980e10ac9087455da442576407e210f849c257c4a1c17e7d733623f1` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:3a94a9d1980e10ac9087455da442576407e210f849c257c4a1c17e7d733623f1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (21 upstream-unfixed) |
 
 **Recent upstream changes:**
-- **itzg/docker-minecraft-server:** `2026.11.1` -> `2026.11.1` (commit `0699bd8497cb`)
-- **Upstream version changed:** `no`
+- **itzg/docker-minecraft-server:** `2026.11.1` -> `2026.12.0` (commit `2ad126f9cd9c`)
+- **Upstream version changed:** `yes`
 - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
 - **Source-built helpers:** `mc-image-helper 1.81.1`, `mc-monitor 1.21.1`, `mc-server-runner 1.18.0`, `rcon-cli 1.10.0`, `restify 1.7.22`
 - **Java security overrides:** `micrometer-core 1.16.9`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.9`, `logback 1.5.38`, `classgraph 4.8.201`, `kotli...
