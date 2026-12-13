@@ -40,7 +40,7 @@ echo "PASS: Default non-root user 1000:1000 and all helper binaries verified."
 
 echo "==> [3/7] Verify EULA refusal negative check"
 EULA_OUT="$(docker run --rm "$IMAGE" 2>&1 || true)"
-printf '%s\n' "$EULA_OUT" | grep -qi "EULA" || { echo "FAIL: missing EULA error message" >&2; exit 1; }
+grep -qi "EULA" <<< "$EULA_OUT" || { echo "FAIL: missing EULA error message" >&2; exit 1; }
 echo "PASS: Container refuses to start without EULA=TRUE."
 
 echo "==> [4/7] Start hardened rootless + read-only container with EULA=TRUE"
@@ -94,7 +94,7 @@ fi
 echo "==> [6/7] Functional probes: mc-health, non-root processes, rcon-cli, negative healthcheck"
 HEALTH_OUT="$(docker exec "$CID" mc-health)"
 echo "mc-health output: $HEALTH_OUT"
-printf '%s\n' "$HEALTH_OUT" | grep -q "Smoke Test Server" || { echo "FAIL: MOTD mismatch" >&2; exit 1; }
+grep -q "Smoke Test Server" <<< "$HEALTH_OUT" || { echo "FAIL: MOTD mismatch" >&2; exit 1; }
 
 PROCS="$(docker exec "$CID" ps -eo uid=,comm=)"
 echo "Running processes:"
@@ -103,12 +103,12 @@ if printf '%s\n' "$PROCS" | awk '$1 == 0 { found=1 } END { exit !found }'; then
   echo "FAIL: found process running as UID 0!" >&2
   exit 1
 fi
-printf '%s\n' "$PROCS" | grep -q "java" || { echo "FAIL: java process not running" >&2; exit 1; }
-printf '%s\n' "$PROCS" | grep -q "mc-server-runne" || { echo "FAIL: mc-server-runner not running" >&2; exit 1; }
+grep -q "java" <<< "$PROCS" || { echo "FAIL: java process not running" >&2; exit 1; }
+grep -q "mc-server-runne" <<< "$PROCS" || { echo "FAIL: mc-server-runner not running" >&2; exit 1; }
 
 RCON_OUT="$(docker exec "$CID" rcon-cli list)"
 echo "rcon-cli list output: $RCON_OUT"
-printf '%s\n' "$RCON_OUT" | grep -qi "players online" || { echo "FAIL: rcon-cli did not answer expected list output" >&2; exit 1; }
+grep -qi "players online" <<< "$RCON_OUT" || { echo "FAIL: rcon-cli did not answer expected list output" >&2; exit 1; }
 
 if docker exec -e SERVER_PORT=25599 "$CID" mc-health >/dev/null 2>&1; then
   echo "FAIL: negative healthcheck against closed port unexpectedly succeeded!" >&2
