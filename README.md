@@ -49,17 +49,17 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Java Runtime | `Eclipse Temurin jdk-25.0.5.1+2 (JRE)` |
 | itzg/docker-minecraft-server | `2026.12.0` |
-| itzg/mc-image-helper | `1.81.1 (source-built, patched deps)` |
-| itzg/mc-monitor | `1.21.2 (source-built)` |
+| itzg/mc-image-helper | `1.82.0 (source-built, patched deps)` |
+| itzg/mc-monitor | `1.22.0 (source-built)` |
 | itzg/mc-server-runner | `1.18.1 (source-built)` |
 | itzg/rcon-cli | `1.10.0 (source-built)` |
 | itzg/restify | `1.7.23 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Uncompressed size (per arch) | `amd64: 207.3 MB, arm64: 537.0 MB` |
-| Last verified build (UTC) | `2026-12-13` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:dd3000a1b4c2230e3d2e0559d8bff814b3b55bcc12c687f2d1f16fb0651d9c93` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:dd3000a1b4c2230e3d2e0559d8bff814b3b55bcc12c687f2d1f16fb0651d9c93` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:dd3000a1b4c2230e3d2e0559d8bff814b3b55bcc12c687f2d1f16fb0651d9c93` |
+| Uncompressed size (per arch) | `amd64: 207.3 MB, arm64: 537.1 MB` |
+| Last verified build (UTC) | `2026-12-14` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:eb6d71a0be714f6e2530a7a9b023cfa21691687bc23c17bb27443409d9e516bc` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:eb6d71a0be714f6e2530a7a9b023cfa21691687bc23c17bb27443409d9e516bc` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:eb6d71a0be714f6e2530a7a9b023cfa21691687bc23c17bb27443409d9e516bc` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (21 upstream-unfixed) |
 
@@ -67,8 +67,8 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 - **itzg/docker-minecraft-server:** `2026.12.0` -> `2026.12.0` (commit `2ad126f9cd9c`)
 - **Upstream version changed:** `no`
 - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
-- **Source-built helpers:** `mc-image-helper 1.81.1`, `mc-monitor 1.21.2`, `mc-server-runner 1.18.1`, `rcon-cli 1.10.0`, `restify 1.7.23`
-- **Java security overrides:** `micrometer-core 1.16.9`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.9`, `logback 1.5.38`, `classgraph 4.8.201`, `kotli...
+- **Source-built helpers:** `mc-image-helper 1.82.0`, `mc-monitor 1.22.0`, `mc-server-runner 1.18.1`, `rcon-cli 1.10.0`, `restify 1.7.23`
+- **Java security overrides:** `micrometer-core 1.16.9`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.10`, `logback 1.5.38`, `classgraph 4.8.201`, `kotl...
 <!-- versions:end -->
 
 ---
