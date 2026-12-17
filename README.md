@@ -56,12 +56,12 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | itzg/restify | `1.7.23 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 207.3 MB, arm64: 537.1 MB` |
-| Last verified build (UTC) | `2026-12-16` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:d6cd89f3db2e03c89aa8c7b6af4d4418209f4cb9c377e0401f293098fe445804` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:d6cd89f3db2e03c89aa8c7b6af4d4418209f4cb9c377e0401f293098fe445804` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:d6cd89f3db2e03c89aa8c7b6af4d4418209f4cb9c377e0401f293098fe445804` |
+| Last verified build (UTC) | `2026-12-17` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:7e62cf9b3eeb208930606178a50de8a1de00ef1580c9fa0c02c039bb3f242dba` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:7e62cf9b3eeb208930606178a50de8a1de00ef1580c9fa0c02c039bb3f242dba` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:7e62cf9b3eeb208930606178a50de8a1de00ef1580c9fa0c02c039bb3f242dba` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (24 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **itzg/docker-minecraft-server:** `2026.12.0` -> `2026.12.0` (commit `2ad126f9cd9c`)
