@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-Apache--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/itzg/docker-minecraft-server/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/minecraft-server-docker?logo=github)](https://github.com/dgcosenza/minecraft-server-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclipse Temurin 25 JRE** container image for **Minecraft Java Edition Server**, built with source-compiled `itzg` helper binaries and security-patched `mc-image-helper`, drop-in compatible with `itzg/minecraft-server`, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -84,6 +85,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/min
 | `sha-<short>` | **Immutable** | Packaging repository Git commit tag. |
 | `<upstream-version>` (e.g. `2026.11.1`) | Moving | Latest verified daily build for that upstream `itzg/docker-minecraft-server` release. |
 | `latest` | Moving | Latest verified daily Debian 13 + Temurin 25 JRE build. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
