@@ -27,12 +27,12 @@
     "itzg/restify": "1.7.23 (source-built)"
   },
   "base_image": "debian:trixie-slim",
-  "base_digest": "sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747",
+  "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
-  "build_date": "2026-12-20",
-  "built_at_utc": "2026-12-20T10:54:48Z",
-  "image_digest": "dgcosenza/minecraft-server@sha256:0c144c0ad72fe56496468cd40a8d329ed22da46adf56244820afef1c69143e67",
-  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:0c144c0ad72fe56496468cd40a8d329ed22da46adf56244820afef1c69143e67",
+  "build_date": "2026-12-21",
+  "built_at_utc": "2026-12-21T13:10:00Z",
+  "image_digest": "dgcosenza/minecraft-server@sha256:bbf23c4b36a62ed91a5b0609fc8043c276660713fe6e6a35129dfcd000624886",
+  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:bbf23c4b36a62ed91a5b0609fc8043c276660713fe6e6a35129dfcd000624886",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
