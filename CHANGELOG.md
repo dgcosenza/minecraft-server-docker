@@ -22,8 +22,7 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
   - **Source-built helpers:** `mc-image-helper 1.84.0`, `mc-monitor 1.22.0`, `mc-server-runner 1.18.2`, `rcon-cli 1.10.0`, `restify 1.7.23`
   - **Java security overrides:** `micrometer-core 1.16.10`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.10`, `logback 1.5.38`, `classgraph 4.8.201`, `kot...
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (29 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/minecraft-server@sha256:610e0d52780c1d6621cfac5c75a124a08bb6b940dd8bf68427a27d4c569ca363` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/minecraft-server@sha256:87af95172f86dec4064307bbfac8abe761679ad4aed440e8f7e653a8e06adc4d` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [2026.12.1] — 2026-12-24
