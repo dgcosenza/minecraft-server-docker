@@ -6,14 +6,36 @@ import json
 import os
 import pathlib
 import re
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
 
-def http_json(url: str, headers: dict[str, str] | None = None) -> dict | list:
-    req = urllib.request.Request(url, headers=headers or {})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def http_json(url: str, headers: dict[str, str] | None = None, attempts: int = 3) -> dict | list:
+    hdrs = {"Accept": "application/json", "User-Agent": "dgcosenza-minecraft-server-ci/1.0"}
+    if headers:
+        hdrs.update(headers)
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=hdrs)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < attempts:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+        except Exception as exc:
+            last_exc = exc
+            if attempt + 1 < attempts:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
 
 
 def gh_api(path: str) -> dict | list:
@@ -63,16 +85,51 @@ def resolve_hub_digest(repo: str, tag: str) -> str:
     return (data.get("digest") or "").strip()
 
 
+def _resolve_temurin_github(arch: str) -> tuple[str, str, str]:
+    rel_data = gh_api("repos/adoptium/temurin25-binaries/releases/latest")
+    rel = rel_data["tag_name"]
+    assets = rel_data.get("assets") or []
+    prefix = f"OpenJDK25U-jre_{arch}_linux_hotspot_"
+    tarball = next(
+        (a for a in assets if a.get("name", "").startswith(prefix) and a["name"].endswith(".tar.gz")),
+        None,
+    )
+    if not tarball:
+        raise RuntimeError(f"Temurin 25 JRE {arch} asset not found in GitHub release {rel}")
+    url = tarball["browser_download_url"]
+    checksum = ""
+    digest = (tarball.get("digest") or "").strip()
+    if digest.startswith("sha256:") and len(digest) == 71:
+        checksum = digest.split(":", 1)[1]
+    if not checksum:
+        sha_asset = next((a for a in assets if a.get("name") == f"{tarball['name']}.sha256.txt"), None)
+        if not sha_asset:
+            raise RuntimeError(f"Temurin 25 JRE {arch} sha256 asset not found in GitHub release {rel}")
+        req = urllib.request.Request(
+            sha_asset["browser_download_url"],
+            headers={"User-Agent": "dgcosenza-minecraft-server-ci/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            checksum = resp.read().decode("utf-8").strip().split()[0]
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", checksum):
+        raise RuntimeError(f"Invalid Temurin 25 JRE {arch} sha256 checksum: {checksum!r}")
+    return rel, url, checksum.lower()
+
+
 def resolve_temurin(arch: str) -> tuple[str, str, str]:
     url = (
         f"https://api.adoptium.net/v3/assets/latest/25/hotspot"
         f"?architecture={arch}&image_type=jre&os=linux&vendor=eclipse"
     )
-    items = http_json(url, headers={"User-Agent": "dgcosenza-minecraft-server-ci"})
-    item = items[0]
-    rel = item["release_name"]
-    pkg = item["binary"]["package"]
-    return rel, pkg["link"], pkg["checksum"]
+    try:
+        items = http_json(url, headers={"Accept": "application/json", "User-Agent": "dgcosenza-minecraft-server-ci/1.0"})
+        item = items[0]
+        rel = item["release_name"]
+        pkg = item["binary"]["package"]
+        return rel, pkg["link"], pkg["checksum"]
+    except Exception as exc:
+        print(f"WARN: Adoptium API lookup failed for {arch} ({exc}); falling back to GitHub releases")
+        return _resolve_temurin_github(arch)
 
 
 def main() -> int:
