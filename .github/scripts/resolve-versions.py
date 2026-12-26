@@ -11,6 +11,30 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
+import time as _retry_time
+import urllib.error as _retry_urlerr
+import urllib.request as _retry_urlreq
+
+def _urlopen_retry(req, timeout=30, attempts=4):
+    delays = (5, 15, 30)
+    last_exc = None
+    for idx in range(attempts):
+        try:
+            return _retry_urlreq.urlopen(req, timeout=timeout)
+        except _retry_urlerr.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and idx + 1 < attempts:
+                _retry_time.sleep(delays[min(idx, len(delays) - 1)])
+                continue
+            raise
+        except (_retry_urlerr.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if idx + 1 < attempts:
+                _retry_time.sleep(delays[min(idx, len(delays) - 1)])
+                continue
+            raise
+    raise last_exc
+
 
 def http_json(url: str, headers: dict[str, str] | None = None, attempts: int = 3) -> dict | list:
     hdrs = {"Accept": "application/json", "User-Agent": "dgcosenza-minecraft-server-ci/1.0"}
@@ -20,7 +44,7 @@ def http_json(url: str, headers: dict[str, str] | None = None, attempts: int = 3
     for attempt in range(attempts):
         try:
             req = urllib.request.Request(url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with _urlopen_retry(req, timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last_exc = exc
@@ -62,7 +86,7 @@ def resolve_maven_latest(group: str, artifact: str, prefix: str, fallback: str) 
     try:
         url = f"https://repo1.maven.org/maven2/{group.replace('.', '/')}/{artifact}/maven-metadata.xml"
         req = urllib.request.Request(url, headers={"User-Agent": "dgcosenza-minecraft-server-ci"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with _urlopen_retry(req, timeout=20) as resp:
             root = ET.fromstring(resp.read())
         candidates = []
         for el in root.findall("./versioning/versions/version"):
@@ -109,7 +133,7 @@ def _resolve_temurin_github(arch: str) -> tuple[str, str, str]:
             sha_asset["browser_download_url"],
             headers={"User-Agent": "dgcosenza-minecraft-server-ci/1.0"},
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with _urlopen_retry(req, timeout=30) as resp:
             checksum = resp.read().decode("utf-8").strip().split()[0]
     if not re.fullmatch(r"[0-9a-fA-F]{64}", checksum):
         raise RuntimeError(f"Invalid Temurin 25 JRE {arch} sha256 checksum: {checksum!r}")
