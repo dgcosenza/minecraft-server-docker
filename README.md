@@ -58,10 +58,10 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | itzg/restify | `1.7.23 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 207.4 MB, arm64: 537.1 MB` |
-| Last verified build (UTC) | `2026-12-25` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:87af95172f86dec4064307bbfac8abe761679ad4aed440e8f7e653a8e06adc4d` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:87af95172f86dec4064307bbfac8abe761679ad4aed440e8f7e653a8e06adc4d` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:87af95172f86dec4064307bbfac8abe761679ad4aed440e8f7e653a8e06adc4d` |
+| Last verified build (UTC) | `2026-12-26` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:5a525bcb50ecf52e6c421f5bf3383086e637108809450f503a82a588cbcaa8d7` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:5a525bcb50ecf52e6c421f5bf3383086e637108809450f503a82a588cbcaa8d7` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:5a525bcb50ecf52e6c421f5bf3383086e637108809450f503a82a588cbcaa8d7` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (29 upstream-unfixed) |
 
@@ -70,7 +70,7 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 - **Upstream version changed:** `no`
 - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
 - **Source-built helpers:** `mc-image-helper 1.84.0`, `mc-monitor 1.22.0`, `mc-server-runner 1.18.2`, `rcon-cli 1.10.0`, `restify 1.7.23`
-- **Java security overrides:** `micrometer-core 1.16.10`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.10`, `logback 1.5.38`, `classgraph 4.8.201`, `kot...
+- **Java security overrides:** `micrometer-core 1.16.10`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.10`, `logback 1.5.38`, `classgraph 4.8.202`, `kot...
 <!-- versions:end -->
 
 ---
