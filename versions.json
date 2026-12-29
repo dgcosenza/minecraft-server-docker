@@ -3,24 +3,24 @@
   "upstream_name": "itzg/docker-minecraft-server",
   "upstream_license": "Apache-2.0",
   "packaging_license": "MIT",
-  "upstream_version": "2026.12.1",
-  "upstream_commit": "ffe97c2f2ec2c5567254dd5dc94fbab4d60720c9",
-  "changelog_version": "2026.12.1",
+  "upstream_version": "2026.12.2",
+  "upstream_commit": "09075b1dd5e6a2667672c37cd7a8618b442727df",
+  "changelog_version": "2026.12.2",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "207.4",
-    "arm64": "537.1"
+    "amd64": "206.3",
+    "arm64": "536.1"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
     "Base OS": "Debian 13.8 (trixie-slim)",
     "Java Runtime": "Eclipse Temurin jdk-25.0.5.1+2 (JRE)",
-    "itzg/docker-minecraft-server": "2026.12.1",
-    "itzg/mc-image-helper": "1.84.0 (source-built, patched deps)",
+    "itzg/docker-minecraft-server": "2026.12.2",
+    "itzg/mc-image-helper": "1.84.1 (source-built, patched deps)",
     "itzg/mc-monitor": "1.22.0 (source-built)",
     "itzg/mc-server-runner": "1.18.2 (source-built)",
     "itzg/rcon-cli": "1.10.0 (source-built)",
@@ -30,9 +30,9 @@
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
   "build_date": "2026-12-29",
-  "built_at_utc": "2026-12-29T00:44:16Z",
-  "image_digest": "dgcosenza/minecraft-server@sha256:5472f981258ed53108ca8dc1814d5d05735e33dc484d1aaf94d8592af32e5e23",
-  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:5472f981258ed53108ca8dc1814d5d05735e33dc484d1aaf94d8592af32e5e23",
+  "built_at_utc": "2026-12-29T22:19:30Z",
+  "image_digest": "dgcosenza/minecraft-server@sha256:f9d2e5a48e7a9cca67ee70b9d3f3cb19ddb51466e68fb4d0c7ce492f55b07c4f",
+  "ghcr_digest": "ghcr.io/dgcosenza/minecraft-server@sha256:f9d2e5a48e7a9cca67ee70b9d3f3cb19ddb51466e68fb4d0c7ce492f55b07c4f",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
