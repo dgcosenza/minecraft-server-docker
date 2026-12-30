@@ -58,16 +58,16 @@ A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclips
 | itzg/restify | `1.7.23 (source-built)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 206.3 MB, arm64: 536.1 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:f9d2e5a48e7a9cca67ee70b9d3f3cb19ddb51466e68fb4d0c7ce492f55b07c4f` |
-| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:f9d2e5a48e7a9cca67ee70b9d3f3cb19ddb51466e68fb4d0c7ce492f55b07c4f` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:f9d2e5a48e7a9cca67ee70b9d3f3cb19ddb51466e68fb4d0c7ce492f55b07c4f` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/minecraft-server@sha256:d117635cac1a0c309fea1e957ebf224a479a7bd7a467cfc2ebc4e499031180f1` |
+| GHCR mirror | `ghcr.io/dgcosenza/minecraft-server@sha256:d117635cac1a0c309fea1e957ebf224a479a7bd7a467cfc2ebc4e499031180f1` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/minecraft-server@sha256:d117635cac1a0c309fea1e957ebf224a479a7bd7a467cfc2ebc4e499031180f1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (29 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (30 upstream-unfixed) |
 
 **Recent upstream changes:**
-- **itzg/docker-minecraft-server:** `2026.12.1` -> `2026.12.2` (commit `09075b1dd5e6`)
-- **Upstream version changed:** `yes`
+- **itzg/docker-minecraft-server:** `2026.12.2` -> `2026.12.2` (commit `09075b1dd5e6`)
+- **Upstream version changed:** `no`
 - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
 - **Source-built helpers:** `mc-image-helper 1.84.1`, `mc-monitor 1.22.0`, `mc-server-runner 1.18.2`, `rcon-cli 1.10.0`, `restify 1.7.23`
 - **Java security overrides:** `micrometer-core 1.16.10`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.10`, `logback 1.5.38`, `classgraph 4.8.202`, `kot...
