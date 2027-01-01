@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Gaming & Retro):** Dedicated multiplayer Minecraft Java Edition server supporting Vanilla, Paper, Purpur, Forge, and Fabric with automated configuration on Eclipse Temurin 25 JRE.
+
 A hardened, rootless-by-default, multi-arch **Debian 13 (`trixie-slim`) + Eclipse Temurin 25 JRE** container image for **Minecraft Java Edition Server**, built with source-compiled `itzg` helper binaries and security-patched `mc-image-helper`, drop-in compatible with `itzg/minecraft-server`, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/minecraft-server`](https://hub.docker.com/r/dgcosenza/minecraft-server)
@@ -86,7 +88,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/min
 | `<upstream-version>` (e.g. `2026.11.1`) | Moving | Latest verified daily build for that upstream `itzg/docker-minecraft-server` release. |
 | `latest` | Moving | Latest verified daily Debian 13 + Temurin 25 JRE build. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
@@ -318,7 +320,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/minecraft-server:
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, Gradle security overrides, privilege-drop shim, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/minecraft-server-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
+- **Container packaging, Gradle security overrides, privilege-drop shim, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/minecraft-server-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
 - **Upstream orchestration scripts and helper tools (`upstream: Apache-2.0`):** Incorporates [`itzg/docker-minecraft-server`](https://github.com/itzg/docker-minecraft-server/blob/master/LICENSE), `itzg/mc-server-runner`, `itzg/rcon-cli`, and `itzg/restify` under the **Apache License 2.0**, alongside `itzg/mc-image-helper`, `itzg/mc-monitor`, and `CreeperHost/Log4jPatcher` under the **MIT License**, and **Eclipse Temurin 25 JRE** under **GPL-2.0 with Classpath Exception**.
 - **Minecraft Java Edition Server (runtime-fetched, NOT bundled):** Proprietary software of Mojang AB / Microsoft Corporation governed by the [Minecraft EULA](https://www.minecraft.net/en-us/eula). No Mojang server binaries are included or redistributed in this image.
 
