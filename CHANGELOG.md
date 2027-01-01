@@ -10,6 +10,22 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [2026.12.2] — 2027-01-01
+
+### Automated Daily Build
+- Verified components: Base OS `Debian 13.8 (trixie-slim)`, Java Runtime `Eclipse Temurin jdk-25.0.5.1+2 (JRE)`, itzg/docker-minecraft-server `2026.12.2`, itzg/mc-image-helper `1.85.0 (source-built, patched deps)`, itzg/mc-monitor `1.22.0 (source-built)`, itzg/mc-server-runner `1.18.2 (source-built)`, itzg/rcon-cli `1.10.0 (source-built)`, itzg/restify `1.7.23 (source-built)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **itzg/docker-minecraft-server:** `2026.12.2` -> `2026.12.2` (commit `09075b1dd5e6`)
+  - **Upstream version changed:** `no`
+  - **Eclipse Temurin 25 JRE:** `jdk-25.0.5.1+2` (amd64 & arm64 verified via Adoptium API)
+  - **Source-built helpers:** `mc-image-helper 1.85.0`, `mc-monitor 1.22.0`, `mc-server-runner 1.18.2`, `rcon-cli 1.10.0`, `restify 1.7.23`
+  - **Java security overrides:** `micrometer-core 1.16.10`, `bcprov-jdk18on 1.87`, `scala-library 2.13.18`, `tools.jackson.core 3.1.10`, `logback 1.5.38`, `classgraph 4.8.202`, `kot...
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (30 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/minecraft-server@sha256:5a904fe486102bbac6d29bf47d91ec5e593539d80db1b6e5c53f08683844a580` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [2026.12.2] — 2026-12-31
 
 ### Automated Daily Build
